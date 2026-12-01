@@ -1,0 +1,39 @@
+{
+  "finished": "2026-11-22T15:46:22",
+  "seed": 42,
+  "clean_csv_sha256": "ee2426537153c0dd024e8a828a94acf6984f9940353abdc253574b4a93e65072",
+  "script_sha256": "85ac0030e7b6e8293272f31a21394f3284af48f8b1fea183bd40e3e991377434",
+  "evaluation_values_used": false,
+  "specs": [
+    [
+      "M1 Ridge",
+      "raw",
+      "l2"
+    ],
+    [
+      "C1 LAD",
+      "raw",
+      "l1"
+    ],
+    [
+      "C2 스케일 Ridge",
+      "scaled",
+      "l2"
+    ],
+    [
+      "C3 스케일 LAD",
+      "scaled",
+      "l1"
+    ],
+    [
+      "C4 로그 Ridge",
+      "log",
+      "l2"
+    ],
+    [
+      "C5 로그 LAD",
+      "log",
+      "l1"
+    ]
+  ]
+}

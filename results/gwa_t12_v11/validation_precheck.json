@@ -1,0 +1,38 @@
+{
+  "finished": "2026-11-23T08:55:30",
+  "plan_sha256": "687d8f44ccc16a518d0053c82aa166f1a6bf1f359f2e09d6f28038f12831c4ab",
+  "section7_sha256": "33cf73cb70120d20b5fe50421d686059e2d30b6ebb6ff0ee07495e8040e07d50",
+  "models_sha256": "b9c31afd6c2df7e37ab220b17dd5b054531491e14a2bf67dcb988e1d896fa6f8",
+  "script_sha256": "181f6ffe5a6e384f7738e55483fb52f54a03ca656590834c33767339b25b83f9",
+  "bstar_sha256": "0096771730684e9da0023808c07806a814606c08e8903503ae257c77dd983025",
+  "val_X_sha256": "47a3679c95d99a67d3513d1b38289637081e3a614509aa51a93c910a9b5d1d48",
+  "val_mae": {
+    "B0": 5.2499962509477935,
+    "B1": 1.4825581116583613,
+    "B2": 5.631585688836912,
+    "B3": 4.700739713454304,
+    "B*": 1.1927984814819124,
+    "M1": 1.3074186179152945,
+    "Ridge": 1.795977779028693,
+    "HGB": 1.199731704886587
+  },
+  "G3_1": true,
+  "G3_2": true,
+  "G2_1_val": true,
+  "G3_3_val_reference": {
+    "pass": true,
+    "shuffle_mae": 5.246086325956436,
+    "b0_mae": 5.2499962509477935
+  },
+  "invariance_rows": {
+    "train": 500,
+    "val": 500
+  },
+  "evaluation_gate_open": true,
+  "evaluation_values_used": false,
+  "M1": {
+    "iters": 36,
+    "converged": true,
+    "objective": 1.3568054206835123
+  }
+}
