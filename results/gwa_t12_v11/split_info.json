@@ -1,0 +1,26 @@
+{
+  "T0": 1376314846,
+  "T1": 1378906798,
+  "cut1": 1378129212.4,
+  "cut2": 1378518005.2,
+  "eval_slots": 1290,
+  "n_vm_input": 1177,
+  "n_vm_target": 1050,
+  "n_empty_slots": 20250,
+  "n_dropped_rows": 2603,
+  "align_sec": {
+    "median": 101.0,
+    "p99": 244.0,
+    "max": 252.0
+  },
+  "excluded": {
+    "유효한 평가 행 없음": 105,
+    "학습 활성 슬롯 부족": 22
+  },
+  "rows": {
+    "train": 3833946,
+    "val": 1282806,
+    "eval": 1204624
+  },
+  "median_train_rows_per_vm": 3666.0
+}

@@ -1,0 +1,63 @@
+{
+  "status": "미판정 (평가 구간 미개봉)",
+  "official": false,
+  "basis": "validation",
+  "fit_verdict_still_possible": false,
+  "checks": [
+    {
+      "item": "G1 신호 존재",
+      "condition": "B1 MAE < B0 MAE",
+      "value": "1.4135 < 4.6388",
+      "pass_on_validation": true
+    },
+    {
+      "item": "G2① 검증 구간",
+      "condition": "M1 MAE < B1 MAE",
+      "value": "1.6397 < 1.4135",
+      "pass_on_validation": false
+    },
+    {
+      "item": "G2② 부트스트랩",
+      "condition": "M1−B1 95% 상한 < 0",
+      "value": "상한 0.2866",
+      "pass_on_validation": false
+    },
+    {
+      "item": "G3① 경계",
+      "condition": "코드 assert",
+      "value": "통과",
+      "pass_on_validation": true
+    },
+    {
+      "item": "G3② 미래 불변",
+      "condition": "실제 데이터 행 검사",
+      "value": "1000행 통과",
+      "pass_on_validation": true
+    },
+    {
+      "item": "G3③ 타깃 섞기",
+      "condition": "섞은 모델 MAE ≥ B0 MAE",
+      "value": "5.2171 ≥ 4.6388",
+      "pass_on_validation": true
+    }
+  ],
+  "bootstrap": {
+    "M1-B1": {
+      "diff": 0.22626664767624693,
+      "ci_low": 0.1704855062440015,
+      "ci_high": 0.28664564084151134
+    },
+    "M1-B*": {
+      "diff": 0.5686756203364643,
+      "ci_low": 0.496115614692974,
+      "ci_high": 0.6400881743798884
+    },
+    "HGB-M1": {
+      "diff": -0.5516035404433624,
+      "ci_low": -0.6134939122898805,
+      "ci_high": -0.4928293259028737
+    }
+  },
+  "shuffle_val_mae": 5.217082927608403,
+  "alpha": 0.1
+}

@@ -1,6 +1,41 @@
-data/
-# Large datasets (GitHub 100MB/file limit)
-data/
+# ===== OS / 에디터 =====
 .DS_Store
+.vscode/
+.idea/
+
+# ===== Python / Node =====
+.venv/
+venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+node_modules/
+
+# ===== 대용량·원본·중간 데이터 (GitHub 파일당 100MB 제한) =====
+data/**/*.csv
+data/fastStorage/
+data/quality/
+data/incoming/*
+!data/incoming/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+*.parquet
+
+# ===== 학습된 모델 바이너리 =====
+*.joblib
+*.pkl
+
+# ===== Office 임시(잠금) 파일 =====
+~$*
+
+# ===== 개인 정보 / 비밀값 =====
+.env
+.env.*
+*.pem
+*.key
+# 로컬 절대경로 등이 들어 있는 AI 대화 기록
+*대화기록*.md
+
+# ===== docs/에 있는 원본과 중복 / Word 문서(작성자 이름 메타데이터 포함) =====
+data/GWA_T12_정제_CSV_동결기록.md
+*.docx
