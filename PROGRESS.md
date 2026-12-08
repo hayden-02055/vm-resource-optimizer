@@ -73,17 +73,25 @@
   - VM 중앙값 MAE: HGB 0.185, LAD 0.246, B1 0.281.
   - 팀원 개봉 여부는 `eval_summary.json`에 `teammate_opened_eval: "unknown"`으로 기록했다.
   - SDD 밖에서 추가한 것: 모델 파일이 `models.py`를 직접 실행할 때 피클되어 `__main__.LinearDesign`을 찾지 못하는 문제를 `load_models`에서 보정했다(모델 파일은 그대로라 체크섬 유지). 이 문제를 잡는 회귀 테스트 T30을 추가했다.
+- **Phase 6a — 보고서 재료 완료 (2026-12-08, SDD `docs/SDD/sdd-phase6-report-assets.v1.md` 커밋 `452b533`, 구현·결과 커밋 `f798a41`).** `src/ml/report.py`, `tests/test_ml_report.py`(T31–T39, 9개). 전체 테스트 75개, ruff check 통과. 완료 판정 9/9.
+  - 실행: `python3 src/ml/report.py` (약 12초). 평가 구간은 다시 열지 않는다. 평가 수치는 `eval*.csv`, 데이터 탐색은 학습 구간, 피처 중요도는 검증 구간만 쓴다. 재실행 시 CSV·`tables.md` 바이트 동일.
+  - 출력 `results/ml_v1/report/`: 그림 5개(VM 부하 분포, 시간대 패턴, 검증·평가 MAE, 부하 그룹별 개선율, 피처 중요도), `bootstrap_eval.csv`, `feature_importance.csv`, `tables.md`(표 7개), `report_summary.json`.
+  - VM 부트스트랩 95% 신뢰구간(평가, B1 대비, 2,000회): **HGB +16.7% [+14.1%, +19.2%], LAD +8.4% [+6.6%, +10.2%]**, Ridge −16.4% [−19.8%, −13.3%]. 개선 쪽 두 모델은 구간이 0을 포함하지 않는다.
+  - VM 승률(VM별 MAE가 B1보다 작은 비율): HGB 82.5%, LAD 66.6%, Ridge 15.7%. B0도 55.9%로 절반 넘는 VM에서 B1보다 낫다. 그런데도 전체 MAE는 B1의 2.7배다. 고부하 VM에서 크게 틀리기 때문이다.
+  - 피처 묶음 순열 중요도(검증 20만 행): 최근 CPU 묶음(`cpu_recent`)을 섞으면 MAE가 HGB +11.9, LAD +14.2 늘어 압도적이다. HGB는 `cpu_window` +0.99, `seasonal` +0.73, `vm_stats` +0.48도 쓰고, LAD는 사실상 최근 CPU만 쓴다. 메모리·디스크·네트워크·달력 묶음은 0.08 이하.
+  - 학습 구간 시간대 패턴(UTC): 평일은 14~21시가 높고(평균 13%대), 주말은 15시에 가장 낮다(5%대).
+  - 그림 글자는 영어(결정 D, 글꼴 의존 없음). 색은 dataviz 팔레트 검사를 통과한 4색을 고정 순서로 쓴다.
 
 ## 진행 중인 것
 
-- **Phase 6a 보고서 재료** — SDD `docs/SDD/sdd-phase6-report-assets.v1.md`(task `phase6-report-assets`, v1, 사용자 확인 2026-12-08). 구현 중. Phase 6는 6a(재료)와 6b(문서)로 나눴다(SDD 결정 A).
-- 브랜치 `feat/ml-pipeline`. `0a5674b`까지 push함. PR은 사용자가 직접 연다.
+- 없음. **Phase 0~4와 6a 완료.** Phase 6는 6a(재료)와 6b(문서)로 나눴다(6a SDD 결정 A).
+- 브랜치 `feat/ml-pipeline`. `0a5674b`까지 push함. 그 뒤 커밋(6a SDD·구현·문서)은 아직 push 안 함. PR은 사용자가 직접 연다.
 
 ## 다음 단계
 
 1. **브랜치 정리** — 남은 커밋을 push. PR은 사용자가 직접 연다. main에 직접 push 금지.
 2. **팀원 개봉 여부 확인** — 보고서 작성 전에 팀원에게 평가 구간을 열었는지 묻고 보고서 한계 절에 적는다.
-3. **Phase 6 — 보고서·발표** — 검증·평가 결과표, 부하 그룹별 결과, 과소 예측, `eval_per_vm.csv`로 VM 부트스트랩 신뢰구간·승률, 한계(VM 구성 차이, 공통 측정 공백, 슬롯 시각 어긋남, 팀원 개봉 여부). SDD 먼저.
+3. **Phase 6b — 보고서 문서** — 과제 요구사항(형식·분량·발표 여부)을 확인한 뒤 SDD. `results/ml_v1/report/`의 그림과 `tables.md`를 그대로 쓰고 수치를 다시 계산하지 않는다. 한계 절: VM 구성 차이, 09-07 04시 공통 측정 공백, 슬롯 시각 어긋남, 신뢰구간에 기간 변동 미반영, 팀원 개봉 여부, 과소 예측 약 50%.
 4. (선택) Phase 5 — 분위수 회귀(과소 예측 완화), 튜닝, 다른 모델. **평가 구간을 이미 열었으므로 여기서 만든 모델의 평가 결과는 독립 확인이 아니라고 보고해야 한다.**
 5. (보류) Hampel 임계값 검토 — SUSPECT 판정은 정제본 값을 바꾸지 않으므로 결과에 영향이 없다.
 
