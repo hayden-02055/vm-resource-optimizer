@@ -76,7 +76,8 @@
 
 ## 진행 중인 것
 
-- 없음. **Phase 0~4 완료.** 브랜치 `feat/ml-pipeline`(`docs/roadmap-rewrite`에서 분기). `5aa90dd`까지 push함. 그 뒤 커밋(Phase 4 SDD·구현·문서)은 아직 push 안 함. PR은 사용자가 직접 연다.
+- **Phase 6a 보고서 재료** — SDD `docs/SDD/sdd-phase6-report-assets.v1.md`(task `phase6-report-assets`, v1, 사용자 확인 2026-12-08). 구현 중. Phase 6는 6a(재료)와 6b(문서)로 나눴다(SDD 결정 A).
+- 브랜치 `feat/ml-pipeline`. `0a5674b`까지 push함. PR은 사용자가 직접 연다.
 
 ## 다음 단계
 
@@ -94,9 +95,9 @@
 | Group B Hampel 임계값 | v1(6σ, 상방) 유지 중. spike가 판정 성립 시점의 5.2~8.6%. Group A와 같이 보류 |
 | `Rnd` 500개 VM 합류 | 미정. 합류 시 `trace_type` 컬럼 또는 복합 키 `(trace_type, vm_id, timestamp)` 필요 |
 | 컬럼명 `snake_case` 개명 | 미정. 현재는 원본 표기 유지(단위 추적 목적) |
-| 팀원이 평가 구간을 열었는지 | 모름(`unknown`으로 기록하고 Phase 4 실행). 보고서(Phase 6) 전에 팀원에게 확인 |
+| 팀원이 평가 구간을 열었는지 | 모름(`unknown`으로 기록하고 Phase 4 실행). 보고서 문서(Phase 6b) 전에 팀원에게 확인 |
 | 다른 자원을 예측 대상으로 확장 | roadmap Phase 5(선택). 평가 구간을 연 뒤라 독립 평가는 불가 |
-| 과제 요구사항 | 비교 모델 수, 보고서·발표 형식 미확인. Phase 6 SDD 전에 확인 |
+| 과제 요구사항 | 비교 모델 수, 보고서·발표 형식 미확인. 6a는 형식과 무관해 먼저 진행. 6b SDD 전에 확인 |
 
 ## 확정된 결정 (재논의 불필요)
 
