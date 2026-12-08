@@ -11,7 +11,8 @@
 - 완료: Phase 0~3 = **1차 검증 완료** (검증 구간: HGB가 B1 대비 +21.4%, LAD +10.6%)
 - 완료: Phase 4 = 평가 구간 1회 개봉 (2026-12-08). HGB +16.7%, LAD +8.4%. 사전 등록 판정 둘 다 지지. 평가 구간은 잠금
 - 완료: Phase 6a 보고서 재료(그림 5개, 표 7개, 신뢰구간: HGB +16.7% [+14.1, +19.2], LAD +8.4% [+6.6, +10.2])
-- 다음 작업: 과제 요구사항·팀원 개봉 여부 확인 → Phase 6b(보고서 문서) SDD (Phase 5는 선택)
+- 진행 중: Phase 6b 보고서 문서 (Markdown, ML 파트만, 발표 없음 — 2026-12-08 사용자 답변)
+- 다음 작업: 보고서 사용자 검토, 팀원 개봉 여부 확인 (Phase 5는 선택)
 - 마감: 1차 검증(Phase 0~3). 목표일 2026-12-07
 
 ## 질문
@@ -42,7 +43,7 @@
 | 3 | 회귀 모델 학습, 검증 구간 비교 | scikit-learn, joblib | 같은 행 집합의 모델·기준선 MAE 표 → **1차 검증 완료** | **완료** (8/8) | `docs/SDD/sdd-phase3-models.v1.md` |
 | 4 | 평가 구간 1회 실행 | — | 최종 결과 파일 + 잠금 | **완료** (8/8, HGB +16.7%, LAD +8.4%) | `docs/SDD/sdd-phase4-evaluate.v1.md` |
 | 5 | (선택) 확장 | lightgbm 등 | — | 미정 | — |
-| 6 | 보고서·발표 (6a 재료, 6b 문서) | matplotlib | 6a: SDD 완료 판정 9개 / 6b: 6b SDD에서 정함 | **6a 완료** (9/9), 6b 미정 | `docs/SDD/sdd-phase6-report-assets.v1.md` (6a) |
+| 6 | 보고서·발표 (6a 재료, 6b 문서) | matplotlib | 6a: SDD 완료 판정 9개 / 6b: 6b SDD에서 정함 | **6a 완료** (9/9), 6b 진행 중 | `docs/SDD/sdd-phase6-report-assets.v1.md` (6a), `docs/SDD/sdd-phase6-report-doc.v1.md` (6b) |
 
 ### Phase 0 — 범위·스펙 확정
 
@@ -141,4 +142,4 @@
 |---|---|---|
 | 팀원이 평가 구간을 열었는지 | 모름. `eval_summary.json`에 `unknown`으로 기록하고 Phase 4를 실행함 | Phase 6b 전, 팀원에게 확인 |
 | 다른 자원을 예측 대상으로 확장 | Phase 5 | Phase 3 후 |
-| 과제 요구사항(비교 모델 수, 보고서 형식) | 미확인 | 6b SDD 전, 사용자 |
+| 과제 요구사항 | 해소(2026-12-08): Markdown, 분량 제한 없음, ML 파트만, 발표 없음 | — |
