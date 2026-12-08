@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "dataset_content_sha256": "fbc3b78555965cc67b4959a5720e3b7f010e301abc4bd5ea6cc94059fff4c52d",
+    "models_file_sha256": "2188fb329d280631020e966d7328291b2c7b27495f5bdfcd85724bc29d01da71",
+    "eval_per_vm_sha256": "c7f067faf4aac56d60b58b05247abb2163b7589005826c4a279ab518d0d12e9a"
+  },
+  "params": {
+    "boot_b": 2000,
+    "boot_seed": 42,
+    "ci_level": 0.95,
+    "perm_sample": 200000,
+    "perm_repeats": 3,
+    "perm_seed": 42
+  },
+  "checks": {
+    "eval_weighted_mae_max_abs_diff": 4.440892098500626e-15,
+    "n_vms_bootstrap": 1049,
+    "n_perm_rows": 200000
+  },
+  "files": [
+    "fig1_vm_load_hist.png",
+    "fig2_hourly_pattern.png",
+    "fig3_mae_val_eval.png",
+    "fig4_improvement_by_group.png",
+    "fig5_feature_importance.png",
+    "bootstrap_eval.csv",
+    "feature_importance.csv",
+    "tables.md",
+    "report_summary.json"
+  ],
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.7",
+    "sklearn": "1.8.0"
+  },
+  "elapsed_sec": 12.5
+}
