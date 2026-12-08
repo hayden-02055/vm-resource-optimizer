@@ -51,21 +51,29 @@
   - 출력: `data/interim/ml_dataset_v1.pkl`(git 제외, 1.0 GB), `results/ml_v1/dataset_summary.json`, `excluded_vms.csv`.
   - 결과: 학습 **4,292,043행**, 검증 **1,357,194행**, VM 1,154개. 제외 VM: 활성 행 부족 73, 불규칙 간격 1(VM 64), 학습 이력 부족 22(73·22는 팀원 기록과 일치). 빈 슬롯 12,057개. 내용 해시 `fbc3b785…`(재실행 일치).
   - "같은 시각" 어긋남: 어제(288슬롯 전) 중앙값 8초·99% 15분, 지난주(2016슬롯 전) 중앙값 6분·99% 36분·최대 51분.
-- **Phase 2 — 기준선과 팀원 대조 완료 (구현 커밋 대기).** `src/ml/metrics.py`, `src/ml/baselines.py`, `tests/test_ml_baselines.py`(T11–T16, 6개). 전체 테스트 52개, ruff 통과.
+- **Phase 2 — 기준선과 팀원 대조 완료 (커밋 `30a82ff`).** `src/ml/metrics.py`, `src/ml/baselines.py`, `tests/test_ml_baselines.py`(T11–T16, 6개). 전체 테스트 52개, ruff 통과.
   - 실행: `python3 src/ml/baselines.py` (2초, 대조 통과 시 종료 코드 0).
   - 검증 MAE (같은 1,357,194행): B0 5.8753 / **B1 1.6040** / B2 6.5965 / B3 5.6332.
   - 대조: B1 팀원 1.4826 대비 **+8.2%**(허용 10%), B1이 최저 → 통과. 부하 그룹별로는 ±1% 안에서 일치. 전체 차이는 VM 구성 차이(고부하 VM 155 vs 123개; 팀원은 평가 행 없는 VM 105개 제외).
+- **Phase 3 — 회귀 모델 비교 완료 = 1차 검증 완료 (커밋 `19d9136`, SDD `docs/SDD/sdd-phase3-models.v1.md`).** `src/ml/models.py`, `tests/test_ml_models.py`(T17–T23, 7개). 전체 테스트 59개, ruff 통과. 완료 판정 8/8.
+  - 실행: `python3 src/ml/models.py` (약 90초, 최대 메모리 약 7 GB). 모델 파일 `data/interim/ml_models_v1.joblib`(git 제외, 체크섬은 `models_summary.json`). 재실행 시 MAE·계수·모델 파일 체크섬 동일.
+  - 검증 MAE (같은 1,357,194행): B1 1.6040 / **LAD 1.4333 (+10.6%)** / Ridge 2.0489 (−27.7%) / **HGB 1.2613 (+21.4%)**. 팀원(LAD +11.8%, HGB +19.1%, Ridge −21.1%)과 같은 양상.
+  - 부하 그룹별 B1 대비: HGB는 네 그룹 모두 개선(+15~33%). LAD는 1% 미만 그룹에서 B1보다 나쁨(−5.0%), 나머지는 +10~15%.
+  - 과소 예측 비율: LAD 48.8%, HGB 51.9% (B1 35.9%). 중앙값을 맞추는 손실의 성질. CPU 할당에서는 위험 요인이라 보고서에 명시해야 함.
+  - Ridge는 MAE로는 B1보다 나쁘지만 RMSE는 가장 낮음(6.95). 제곱 오차 학습 때문.
+  - 타깃 섞기 검사 통과: 섞은 LAD 6.3454 ≥ 0.95 × B0 = 5.5815.
+  - LAD: IRLS 31회 수렴, 학습 MAE 1.5950. 계수(표준화 단위)는 `cpu_lag_0` 12.80, `cpu_max_6` 12.54가 대부분이고 나머지는 |0.07| 이하. HGB는 300회 모두 사용(조기 종료 안 됨).
 
 ## 진행 중인 것
 
-- **ML 파이프라인 재작성 — Phase 2 구현 커밋 대기, Phase 3 SDD 작성 전.** 브랜치 `feat/ml-pipeline`(`docs/roadmap-rewrite`에서 분기, 둘 다 push 안 함).
+- 없음. **1차 검증(Phase 0~3) 완료.** 브랜치 `feat/ml-pipeline`(`docs/roadmap-rewrite`에서 분기, 둘 다 push 안 함, PR 없음).
 
 ## 다음 단계
 
-1. **Phase 2 구현 커밋** (사용자 확인 후).
-2. **Phase 3 SDD 작성** — 모델 목록(LAD 또는 근사, Ridge 참고, HistGradientBoosting 절대 오차), 학습 표본 크기, `dow` 인코딩, 표준화. `ml.baselines.baseline_predictions`·`comparison_mask`, `ml.metrics.report`를 그대로 쓴다.
-3. **Phase 3 구현** → 검증 구간 모델·기준선 비교표 → 1차 검증 완료.
-4. Phase 4 전에 팀원에게 평가 구간을 열었는지 확인. 평가 행 없는 VM 처리 결정.
+1. **브랜치 정리** — `feat/ml-pipeline`을 push하고 main으로 PR을 열지 사용자 결정. main에 직접 push 금지.
+2. **Phase 4 착수 전 확인** — 팀원에게 평가 구간(09-07 01:40 UTC 이후)을 열었는지 확인. 평가 행 없는 VM 처리 결정.
+3. **Phase 4 SDD** — Phase 1에 평가 행 생성 경로 추가(Phase 1 SDD v2 또는 별도 모듈), `ml_models_v1.joblib`(체크섬 대조)로 기준선·모델을 동시에 1회 평가, 잠금 파일.
+4. (선택) Phase 5 — 분위수 회귀(과소 예측 완화), 튜닝, 랜덤포레스트·LightGBM. Phase 6 — 보고서·발표.
 5. (보류) Hampel 임계값 검토 — SUSPECT 판정은 정제본 값을 바꾸지 않으므로 1차 검증을 막지 않는다.
 
 ## 미결 결정사항
@@ -77,7 +85,7 @@
 | `Rnd` 500개 VM 합류 | 미정. 합류 시 `trace_type` 컬럼 또는 복합 키 `(trace_type, vm_id, timestamp)` 필요 |
 | 컬럼명 `snake_case` 개명 | 미정. 현재는 원본 표기 유지(단위 추적 목적) |
 | 팀원이 평가 구간을 열었는지 | 레포 기준 미개봉. 팀원 PC는 모름. Phase 4 전에 확인 |
-| 평가 구간을 오늘 열지 | 1차 검증(Phase 0~3) 범위에는 넣지 않음. Phase 3 후 결정 |
+| 평가 구간을 언제 열지 | 1차 검증 완료. Phase 4 SDD 확정 후 1회. 착수 시점은 사용자 결정 |
 | 다른 자원을 예측 대상으로 확장 | roadmap Phase 5(선택). Phase 3 후 결정 |
 | 과제 요구사항 | 비교 모델 수, 보고서·발표 형식 미확인 |
 | 평가 구간에 행이 없는 VM 처리 | 우리 1,154개 vs 팀원 1,050개(105개 제외). Phase 4 SDD에서 결정 |
