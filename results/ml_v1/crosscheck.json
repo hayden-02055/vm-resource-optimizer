@@ -1,0 +1,25 @@
+{
+  "b1_ours": 1.6039996313283336,
+  "b1_teammate": 1.4825581116583613,
+  "b1_rel_diff": 0.08191349716074882,
+  "b1_rel_tol": 0.1,
+  "pass_b1_close": true,
+  "pass_b1_lowest": true,
+  "pass": true,
+  "teammate_val_mae": {
+    "B0": 5.2499962509477935,
+    "B1": 1.4825581116583613,
+    "B2": 5.631585688836912,
+    "B3": 4.700739713454304
+  },
+  "ours_val_mae": {
+    "B0": 5.875292375975969,
+    "B1": 1.6039996313283336,
+    "B2": 6.59654835060304,
+    "B3": 5.633200646286359
+  },
+  "teammate_file": "results/gwa_t12_v11/validation_precheck.json",
+  "dataset_content_sha256": "fbc3b78555965cc67b4959a5720e3b7f010e301abc4bd5ea6cc94059fff4c52d",
+  "n_comparison_rows": 1357194,
+  "n_comparison_vms": 1087
+}

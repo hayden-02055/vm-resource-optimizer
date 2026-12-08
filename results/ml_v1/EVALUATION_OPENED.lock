@@ -1,0 +1,8 @@
+{
+  "opened_at_utc": "2026-12-08T13:32:50+00:00",
+  "git_head": "656f4603c8ee9070d58aae345c0cddd4e89cca43",
+  "models_file_sha256": "2188fb329d280631020e966d7328291b2c7b27495f5bdfcd85724bc29d01da71",
+  "dataset_content_sha256": "fbc3b78555965cc67b4959a5720e3b7f010e301abc4bd5ea6cc94059fff4c52d",
+  "input_sha256": "ee2426537153c0dd024e8a828a94acf6984f9940353abdc253574b4a93e65072",
+  "sdd": "docs/SDD/sdd-phase4-evaluate.v1.md"
+}

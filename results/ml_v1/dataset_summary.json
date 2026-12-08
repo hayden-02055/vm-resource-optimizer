@@ -1,0 +1,88 @@
+{
+  "input_path": "data/vm_all_1250_clean.csv",
+  "input_sha256": "ee2426537153c0dd024e8a828a94acf6984f9940353abdc253574b4a93e65072",
+  "cut1": 1378129212.4,
+  "cut2": 1378518005.2,
+  "n_rows": {
+    "raw": 11221800,
+    "after_dedupe": 10769223,
+    "after_cores": 9628229,
+    "after_vm_exclusion": 9497050
+  },
+  "excluded_vms": {
+    "active_rows_lt_2000": 73,
+    "irregular_interval": 1,
+    "train_rows_lt_2016": 22
+  },
+  "n_vms": {
+    "used": 1154,
+    "train": 1153,
+    "val": 1087
+  },
+  "n_empty_slots": 12057,
+  "rows": {
+    "train": 4292043,
+    "val": 1357194
+  },
+  "seasonal_offset_sec": {
+    "lag_288": {
+      "0.5": 8.0,
+      "0.9": 307.0,
+      "0.99": 909.0,
+      "1.0": 1210.0
+    },
+    "lag_2016": {
+      "0.5": 370.0,
+      "0.9": 1269.0,
+      "0.99": 2151.0,
+      "1.0": 3051.0
+    }
+  },
+  "feature_columns": [
+    "cpu_lag_0",
+    "cpu_lag_1",
+    "cpu_lag_2",
+    "cpu_lag_3",
+    "cpu_lag_4",
+    "cpu_lag_5",
+    "cpu_lag_6",
+    "cpu_lag_7",
+    "cpu_lag_8",
+    "cpu_lag_9",
+    "cpu_lag_10",
+    "cpu_lag_11",
+    "cpu_max_6",
+    "cpu_max_36",
+    "cpu_max_288",
+    "cpu_mean_36",
+    "cpu_mean_288",
+    "y_lag_288",
+    "y_lag_576",
+    "y_lag_2016",
+    "y_med7",
+    "mem_log_0",
+    "mem_log_mean_6",
+    "disk_r_log_0",
+    "disk_r_log_mean_6",
+    "disk_w_log_0",
+    "disk_w_log_mean_6",
+    "net_rx_log_0",
+    "net_rx_log_mean_6",
+    "net_tx_log_0",
+    "net_tx_log_mean_6",
+    "hour_sin",
+    "hour_cos",
+    "dow",
+    "vm_cores",
+    "vm_cpu_mean",
+    "vm_cpu_std",
+    "vm_cpu_p99"
+  ],
+  "content_sha256": "fbc3b78555965cc67b4959a5720e3b7f010e301abc4bd5ea6cc94059fff4c52d",
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.1",
+    "pandas": "2.3.3"
+  },
+  "elapsed_sec": 13.5
+}

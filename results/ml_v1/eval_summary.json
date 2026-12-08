@@ -1,0 +1,63 @@
+{
+  "n_eval_rows": 1235914,
+  "n_eval_vms": 1049,
+  "daily": {
+    "2013-09-07": {
+      "rows": 239616,
+      "vms": 1049
+    },
+    "2013-09-08": {
+      "rows": 282567,
+      "vms": 1049
+    },
+    "2013-09-09": {
+      "rows": 282138,
+      "vms": 1049
+    },
+    "2013-09-10": {
+      "rows": 281223,
+      "vms": 1046
+    },
+    "2013-09-11": {
+      "rows": 150370,
+      "vms": 1044
+    }
+  },
+  "consistency": {
+    "rebuild_hash": "fbc3b78555965cc67b4959a5720e3b7f010e301abc4bd5ea6cc94059fff4c52d",
+    "phase1_hash": "fbc3b78555965cc67b4959a5720e3b7f010e301abc4bd5ea6cc94059fff4c52d",
+    "match": true
+  },
+  "preregistered": {
+    "b1_mae": 1.9267651579307763,
+    "HGB": {
+      "mae": 1.6052149881029874,
+      "improvement_vs_B1": 0.1668860205948054,
+      "val_improvement_vs_B1": 0.2136277511375768,
+      "verdict": "supported"
+    },
+    "LAD": {
+      "mae": 1.7643750949390833,
+      "improvement_vs_B1": 0.08428119136537093,
+      "val_improvement_vs_B1": 0.1064160494329642,
+      "verdict": "supported"
+    },
+    "primary": "HGB < B1",
+    "secondary": "LAD < B1"
+  },
+  "teammate_opened_eval": "unknown",
+  "lock": {
+    "opened_at_utc": "2026-12-08T13:32:50+00:00",
+    "git_head": "656f4603c8ee9070d58aae345c0cddd4e89cca43",
+    "models_file_sha256": "2188fb329d280631020e966d7328291b2c7b27495f5bdfcd85724bc29d01da71",
+    "dataset_content_sha256": "fbc3b78555965cc67b4959a5720e3b7f010e301abc4bd5ea6cc94059fff4c52d",
+    "input_sha256": "ee2426537153c0dd024e8a828a94acf6984f9940353abdc253574b4a93e65072",
+    "sdd": "docs/SDD/sdd-phase4-evaluate.v1.md"
+  },
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.1",
+    "pandas": "2.3.3"
+  },
+  "elapsed_sec": 25.8
+}

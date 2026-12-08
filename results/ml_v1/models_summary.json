@@ -1,0 +1,113 @@
+{
+  "dataset_content_sha256": "fbc3b78555965cc67b4959a5720e3b7f010e301abc4bd5ea6cc94059fff4c52d",
+  "n_train_rows": 4292043,
+  "n_comparison_rows": 1357194,
+  "design": {
+    "columns": [
+      "cpu_lag_0",
+      "cpu_lag_1",
+      "cpu_lag_2",
+      "cpu_lag_3",
+      "cpu_lag_4",
+      "cpu_lag_5",
+      "cpu_lag_6",
+      "cpu_lag_7",
+      "cpu_lag_8",
+      "cpu_lag_9",
+      "cpu_lag_10",
+      "cpu_lag_11",
+      "cpu_max_6",
+      "cpu_max_36",
+      "cpu_max_288",
+      "cpu_mean_36",
+      "cpu_mean_288",
+      "y_lag_288",
+      "y_lag_576",
+      "y_lag_2016",
+      "y_med7",
+      "mem_log_0",
+      "mem_log_mean_6",
+      "disk_r_log_0",
+      "disk_r_log_mean_6",
+      "disk_w_log_0",
+      "disk_w_log_mean_6",
+      "net_rx_log_0",
+      "net_rx_log_mean_6",
+      "net_tx_log_0",
+      "net_tx_log_mean_6",
+      "hour_sin",
+      "hour_cos",
+      "vm_cores",
+      "vm_cpu_mean",
+      "vm_cpu_std",
+      "vm_cpu_p99",
+      "dow_1",
+      "dow_2",
+      "dow_3",
+      "dow_4",
+      "dow_5",
+      "dow_6"
+    ],
+    "dropped": []
+  },
+  "lad": {
+    "iters": 31,
+    "converged": true,
+    "objective": 1.5950473903703088
+  },
+  "ridge_alpha": 0.1,
+  "hgb": {
+    "params": {
+      "loss": "absolute_error",
+      "max_iter": 300,
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50,
+      "early_stopping": true,
+      "random_state": 42
+    },
+    "n_iter_": 300
+  },
+  "fit_seconds": {
+    "LAD": 11.5,
+    "Ridge": 0.3,
+    "HGB": 50.6,
+    "LAD_shuf": 13.7
+  },
+  "shuffle_check": {
+    "lad_shuf_mae": 6.345434702488274,
+    "b0_mae": 5.875292375975969,
+    "threshold": 5.581527757177171,
+    "pass": true,
+    "lad_shuf_info": {
+      "iters": 38,
+      "converged": true,
+      "objective": 6.907265542437784
+    }
+  },
+  "vs_b1": {
+    "LAD": {
+      "mae": 1.4333083272704412,
+      "improvement_vs_B1": 0.10641604943296423,
+      "beats_b1": true
+    },
+    "Ridge": {
+      "mae": 2.0488683432472095,
+      "improvement_vs_B1": -0.2773496347692195,
+      "beats_b1": false
+    },
+    "HGB": {
+      "mae": 1.2613407972621593,
+      "improvement_vs_B1": 0.21362775113757682,
+      "beats_b1": true
+    }
+  },
+  "models_file_sha256": "2188fb329d280631020e966d7328291b2c7b27495f5bdfcd85724bc29d01da71",
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.1",
+    "pandas": "2.3.3",
+    "sklearn": "1.8.0"
+  },
+  "elapsed_sec": 88.9
+}
